@@ -1,0 +1,22 @@
+Iya, benar! Ketiga perintah itu dimasukkan ke Terminal VS Code, bukan ke dalam file HTML.
+
+Ikuti langkah ini:
+1. Buka VS Code.
+2. Buka folder C:\PROJEK.
+3. Buka terminal dengan Ctrl + Shift +  (tombol backtick).
+4. Setelah selesai mengedit HTML, tekan Ctrl + S.
+5. Masukkan perintah berikut satu per satu:
+
+1. git add .
+
+
+2. git commit -m "Update website BIGMOUTH"
+
+
+3.git push
+
+
+Selesai
+ Kalau berhasil, perubahan akan dikirim ke GitHub dan Netlify akan memperbarui website secara otomatis.
+
+Ingat: jalankan perintah tersebut setiap kali kamu selesai mengubah website dan ingin memublikasikannya.
