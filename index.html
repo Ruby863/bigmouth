@@ -10,7 +10,6 @@
 
 :root {
   --black: #080808;
-  --dark: #101010;
   --panel: #181818;
   --white: #ffffff;
   --gray: #999999;
@@ -23,50 +22,87 @@ body.locked { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
 
-/* ============ AURORA LOGIN - 3 ANIMASI KAYAK DI VIDEO ============ */
+/* ============ AURORA LOGIN - PERSIS KAYAK DI VIDEO ============ */
 #auroraLogin{
   position: fixed; inset: 0; z-index: 9999;
   display: flex; align-items: center; justify-content: center;
   background: #020617; overflow: hidden;
-  transition: opacity .6s ease, visibility .6s;
+  transition: opacity .5s ease, visibility .5s;
 }
 #auroraLogin.hide{ opacity: 0; visibility: hidden; pointer-events: none; }
 
-.aurora-bg{ position: absolute; inset: 0; overflow: hidden; }
+.aurora-bg{ position: absolute; inset: 0; overflow: hidden; background: #020617; }
 
-/* 3. AURORA GERAK KAYAK DI VIDEO */
-.aurora{ position: absolute; width: 130%; height: 70%; top: -15%; left: -15%; filter: blur(45px); opacity: .85; animation: auroraMove 8s ease-in-out infinite alternate; }
-.a1{ background: radial-gradient(ellipse,#22d3ee 0%,transparent 60%); transform: rotate(-12deg); }
-.a2{ background: radial-gradient(ellipse,#a855f7 0%,transparent 60%); animation: auroraMove2 10s ease-in-out infinite alternate; animation-delay: -2s; }
-.a3{ background: radial-gradient(ellipse,#ec4899 0%,transparent 60%); animation: auroraMove 12s ease-in-out infinite alternate; animation-delay: -4s; }
-.a4{ background: radial-gradient(ellipse,#22c55e 0%,transparent 60%); animation: auroraMove2 9s ease-in-out infinite alternate; animation-delay: -6s; opacity: .5; }
-@keyframes auroraMove{ 0%{ transform: translateX(-8%) translateY(0) skewX(-15deg) scale(1);} 50%{ transform: translateX(4%) translateY(-20px) skewX(5deg) scale(1.1);} 100%{ transform: translateX(8%) translateY(10px) skewX(15deg) scale(1);} }
-@keyframes auroraMove2{ 0%{ transform: translateX(8%) translateY(10px) skewX(15deg);} 50%{ transform: translateX(-4%) translateY(20px) skewX(-5deg);} 100%{ transform: translateX(-8%) translateY(0) skewX(-15deg);} }
+/* 1. TIRAI AURORA VERTIKAL KAYAK DI VIDEO - BUKAN BLOB */
+.aurora-curtain{
+  position: absolute; top: -10%; left: 0; width: 100%; height: 65%;
+  display: flex; justify-content: space-around;
+  filter: blur(18px); opacity: .9;
+  will-change: transform;
+}
+.curtain{
+  width: 8%; height: 100%; border-radius: 50%;
+  animation: curtainWave 6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.c1{ background: linear-gradient(to bottom, transparent, #22d3ee, #22d3ee, transparent); animation-delay: 0s; }
+.c2{ background: linear-gradient(to bottom, transparent, #a855f7, #ec4899, transparent); animation-delay: -1s; }
+.c3{ background: linear-gradient(to bottom, transparent, #22c55e, #22d3ee, transparent); animation-delay: -2s; }
+.c4{ background: linear-gradient(to bottom, transparent, #f59e0b, #ec4899, transparent); animation-delay: -3s; }
+.c5{ background: linear-gradient(to bottom, transparent, #8b5cf6, #22d3ee, transparent); animation-delay: -1.5s; }
+.c6{ background: linear-gradient(to bottom, transparent, #ec4899, #a855f7, transparent); animation-delay: -2.5s; }
+.c7{ background: linear-gradient(to bottom, transparent, #22d3ee, #22c55e, transparent); animation-delay: -0.5s; }
+@keyframes curtainWave{
+  0%{ transform: translateY(0) skewX(-8deg) scaleY(1); opacity: .6; }
+  50%{ transform: translateY(-15px) skewX(4deg) scaleY(1.08); opacity: 1; }
+  100%{ transform: translateY(10px) skewX(10deg) scaleY(.95); opacity: .7; }
+}
 
-/* BINTANG KELIP-KELIP */
-.stars{ position:absolute; inset:0; background-image: radial-gradient(white 1px, transparent 1px); background-size: 70px 70px; opacity: .5; animation: twinkle 2s ease-in-out infinite alternate; }
-@keyframes twinkle{ 0%{ opacity: .2;} 100%{ opacity: .6;} }
+/* BINTANG */
+.stars{ position:absolute; inset:0; background-image: radial-gradient(white 1px, transparent 1px); background-size: 90px 90px; opacity: .35; }
 
-/* BINTANG JATUH */
-.shooting{ position:absolute; width:120px; height:2px; background: linear-gradient(90deg, white, transparent); border-radius: 50%; transform: rotate(-30deg); animation: shoot 3.5s linear infinite; opacity: 0; }
-.s1{ top:15%; left:70%; animation-delay: 0s; }
-.s2{ top:25%; left:30%; animation-delay: 1.8s; }
-@keyframes shoot{ 0%{ opacity:0; transform: translateX(0) translateY(0) rotate(-30deg);} 10%{ opacity:1;} 30%{ opacity:0; transform: translateX(-250px) translateY(150px) rotate(-30deg);} 100%{ opacity:0;} }
+/* GUNUNG HITAM */
+.mountains{ position:absolute; bottom: 28%; left:0; width:100%; height:32%; background:#020617; clip-path: polygon(0 70%,12% 35%,25% 65%,38% 20%,52% 60%,68% 25%,82% 55%,95% 40%,100% 55%,100% 100%,0 100%); z-index: 2; }
 
-.lake{ position:absolute; bottom:0; left:0; width:100%; height:28%; background: linear-gradient(to bottom, rgba(34,211,238,.25), transparent); filter: blur(2px); animation: lakeWave 4s ease-in-out infinite alternate; }
-@keyframes lakeWave{ 0%{ opacity:.6;} 100%{ opacity:1;} }
-.mountains{ position:absolute; bottom:0; left:0; width:100%; height:35%; background:#020617; clip-path: polygon(0 70%,15% 30%,30% 65%,45% 20%,60% 60%,75% 25%,90% 55%,100% 40%,100% 100%,0 100%); opacity:.9; }
+/* 2. DANAU + PANTULAN AURORA - KAYAK DI VIDEO */
+.lake{
+  position:absolute; bottom:0; left:0; width:100%; height:30%;
+  background: linear-gradient(to bottom, rgba(34,211,238,.18), rgba(168,85,247,.12), #020617);
+  z-index: 1;
+}
+.lake-reflection{
+  position:absolute; bottom:0; left:0; width:100%; height:28%;
+  display: flex; justify-content: space-around;
+  filter: blur(12px); opacity: .35; transform: scaleY(-1); transform-origin: top;
+  animation: reflectWave 6s ease-in-out infinite alternate;
+}
+.lake-reflection div{ width: 8%; height: 100%; border-radius: 50%; }
+.lake-reflection div:nth-child(1){ background: #22d3ee; }
+.lake-reflection div:nth-child(2){ background: #a855f7; }
+.lake-reflection div:nth-child(3){ background: #22c55e; }
+.lake-reflection div:nth-child(4){ background: #ec4899; }
+.lake-reflection div:nth-child(5){ background: #22d3ee; }
+.lake-reflection div:nth-child(6){ background: #f59e0b; }
+.lake-reflection div:nth-child(7){ background: #a855f7; }
+@keyframes reflectWave{ 0%{ transform: scaleY(-1) skewX(-4deg); opacity:.25;} 100%{ transform: scaleY(-1) skewX(4deg); opacity:.4;} }
 
 .login-card{
   position: relative; z-index: 10; width: 350px; max-width: 90vw;
   padding: 32px 28px; border-radius: 24px; text-align: center;
-  background: rgba(255,255,255,.08); backdrop-filter: blur(18px);
+  background: rgba(255,255,255,.08); backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,.25);
   box-shadow: 0 20px 60px rgba(0,0,0,.5);
-  transition: transform .6s, opacity .6s;
-  animation: cardIn 1s ease;
 }
-@keyframes cardIn{ 0%{ transform: translateY(30px) scale(.9); opacity:0;} 100%{ transform: translateY(0) scale(1); opacity:1;} }
+/* 3. STORM - KARTU GETER SEBELUM MELEDAK KAYAK DI VIDEO */
+.login-card.storm{ animation: stormShake .12s linear infinite; }
+@keyframes stormShake{
+  0%{ transform: translate(0,0) rotate(0); }
+  25%{ transform: translate(-2px,1px) rotate(-.5deg); }
+  50%{ transform: translate(2px,-1px) rotate(.5deg); }
+  75%{ transform: translate(-1px,-1px) rotate(-.3deg); }
+  100%{ transform: translate(1px,1px) rotate(.3deg); }
+}
+.login-card.explode{ transition: transform .4s ease, opacity .4s ease; transform: scale(0) rotate(8deg); opacity: 0; }
 .login-card img{ width: 70px; height: 70px; object-fit: contain; filter: grayscale(1); margin-bottom: 12px; }
 .login-card h2{ font-family: 'Orbitron', sans-serif; font-size: 20px; letter-spacing: 2px; }
 .login-card h2 span{ color: #999; }
@@ -75,31 +111,28 @@ button { font-family: inherit; }
   width: 100%; padding: 13px 16px; margin-bottom: 14px; border-radius: 12px;
   border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.35); color: white; outline: none; font-size: 14px; text-align: center;
 }
-.login-card input:focus{ border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.3); }
+.login-card input:focus{ border-color: #22d3ee; }
 .login-card button{
   width: 100%; padding: 13px; border: none; border-radius: 12px;
   background: linear-gradient(90deg,#22d3ee,#a855f7); color: white; font-weight: 700; font-size: 14px; cursor: pointer;
 }
-.login-card button:hover{ opacity: .9; transform: scale(1.02); }
 .login-hint{ margin-top: 10px; font-size: 11px; opacity: .5; }
 
 #particles{ position: fixed; inset: 0; z-index: 10000; pointer-events: none; display: none; }
 .welcome-sky{
   position: fixed; inset: 0; z-index: 10001; display: none;
   align-items: center; justify-content: center; flex-direction: column; text-align: center;
-  background: rgba(2,6,23,.6); backdrop-filter: blur(3px);
-  overflow: hidden;
+  background: transparent; pointer-events: none;
 }
 .welcome-sky.show{ display: flex; }
-.welcome-sky h1{ font-family: 'Orbitron', sans-serif; font-size: clamp(20px,5vw,38px); text-shadow: 0 0 30px #22d3ee; padding: 0 20px; min-height: 60px; line-height: 1.4; }
-/* 1 + 2. HURUF NGETIK + NGE-ZOOM */
-.welcome-sky h1 span{
-  display: inline-block; opacity: 0; transform: scale(0) translateY(20px);
-  animation: letterZoom .45s cubic-bezier(.68,-.55,.27,1.55) forwards;
+.welcome-sky h1{
+  font-family: 'Poppins', sans-serif; font-weight: 600;
+  font-size: clamp(20px,5vw,34px); color: white;
+  text-shadow: 0 2px 20px rgba(0,0,0,.8); padding: 0 20px; min-height: 55px; line-height: 1.4;
+  animation: welcomeIn .6s ease both;
 }
-@keyframes letterZoom{ 0%{ opacity:0; transform: scale(0) translateY(20px) rotate(-10deg);} 70%{ opacity:1; transform: scale(1.3) translateY(0);} 100%{ opacity:1; transform: scale(1) translateY(0);} }
-.welcome-sky p{ margin-top: 10px; color: #ccc; font-size: 13px; animation: fadeIn 1s ease 1.2s both; }
-@keyframes fadeIn{ from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform: translateY(0);} }
+@keyframes welcomeIn{ from{ opacity:0; transform: translateY(15px) scale(.95);} to{ opacity:1; transform: translateY(0) scale(1);} }
+.welcome-sky p{ margin-top: 8px; color: #ddd; font-size: 12px; text-shadow: 0 1px 10px black; animation: welcomeIn .6s .3s ease both; }
 
 /* NAVBAR */
 header { position: fixed; top: 0; left: 0; width: 100%; height: 76px; z-index: 1000; background: rgba(8,8,8,.94); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); }
@@ -112,13 +145,10 @@ nav a { color: #aaa; font-size: 11px; transition: .3s; }
 nav a:hover { color: white; }
 .menu-btn { display: none; background: none; border: none; color: white; font-size: 27px; cursor: pointer; }
 
-/* SEMUA BAGIAN WEBSITE */
 section { padding: 110px 25px 90px; scroll-margin-top: 75px; }
 .container { max-width: 1100px; margin: auto; }
 .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding-top: 130px; }
-.hero::before { content: ""; position: absolute; width: 450px; height: 450px; background: white; filter: blur(200px); opacity: .08; border-radius: 50%; z-index: -1; }
-.hero-logo { width: 130px; height: 130px; object-fit: contain; filter: grayscale(1) drop-shadow(0 0 20px #ffffff25); margin-bottom: 30px; animation: floatLogo 4s ease-in-out infinite; }
-@keyframes floatLogo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-logo { width: 130px; height: 130px; object-fit: contain; filter: grayscale(1); margin-bottom: 30px; }
 .welcome { font-family: 'Orbitron', sans-serif; font-size: clamp(26px, 6vw, 65px); font-weight: 800; letter-spacing: 3px; line-height: 1.35; }
 .welcome span { color: #999; }
 .hero p { max-width: 600px; margin: 22px 0 30px; color: var(--gray); font-size: 13px; line-height: 1.9; }
@@ -186,18 +216,17 @@ footer span { color: white; }
 
 <body class="locked">
 
-<!-- ============ AURORA LOGIN ============ -->
+<!-- ============ AURORA LOGIN - PERSIS VIDEO ============ -->
 <div id="auroraLogin">
   <div class="aurora-bg">
     <div class="stars"></div>
-    <div class="shooting s1"></div>
-    <div class="shooting s2"></div>
-    <div class="aurora a1"></div>
-    <div class="aurora a2"></div>
-    <div class="aurora a3"></div>
-    <div class="aurora a4"></div>
-    <div class="lake"></div>
+    <div class="aurora-curtain">
+      <div class="curtain c1"></div><div class="curtain c2"></div><div class="curtain c3"></div>
+      <div class="curtain c4"></div><div class="curtain c5"></div><div class="curtain c6"></div><div class="curtain c7"></div>
+    </div>
     <div class="mountains"></div>
+    <div class="lake"></div>
+    <div class="lake-reflection"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
   </div>
 
   <div class="login-card" id="loginCard">
@@ -214,7 +243,7 @@ footer span { color: white; }
 
 <canvas id="particles"></canvas>
 <div class="welcome-sky" id="welcomeSky">
-  <h1 id="welcomeText"></h1>
+  <h1 id="welcomeText">Welcome To Bigmouth : Enzy</h1>
   <p>Memasuki BIGMOUTH Community...</p>
 </div>
 
@@ -325,7 +354,7 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// ===== LOGIN + 3 ANIMASI KAYAK DI VIDEO =====
+// ===== LOGIN - PERSIS URUTAN DI VIDEO =====
 let busy = false;
 document.getElementById('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -334,39 +363,33 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
 
   const name = document.getElementById('loginName').value.trim() || 'Guest';
   const fullText = `Welcome To Bigmouth : ${name}`;
+  document.getElementById('welcomeText').textContent = fullText;
   document.getElementById('heroWelcome').textContent = fullText;
 
-  // 1 + 2. EFEK NGETIK + NGE-ZOOM PER HURUF
-  const welcomeEl = document.getElementById('welcomeText');
-  welcomeEl.innerHTML = '';
-  let i = 0;
-  function typeLetter(){
-    if(i < fullText.length){
-      const span = document.createElement('span');
-      span.textContent = fullText[i] === ' ' ? '\u00A0' : fullText[i];
-      span.style.animationDelay = '0s';
-      welcomeEl.appendChild(span);
-      i++;
-      setTimeout(typeLetter, 55);
-    }
-  }
-
-  explodeParticles();
   const card = document.getElementById('loginCard');
-  card.style.transform = 'scale(0) rotate(10deg)';
-  card.style.opacity = '0';
+
+  // 1. STORM - kartu geter kayak di video (0.6 detik)
+  card.classList.add('storm');
 
   setTimeout(() => {
-    document.getElementById('welcomeSky').classList.add('show');
-    typeLetter();
-  }, 500);
+    // 2. MELEDAK - kartu mengecil + partikel nyebar
+    card.classList.remove('storm');
+    card.classList.add('explode');
+    explodeParticles();
+
+    // 3. MUNCUL WELCOME - di atas aurora yang masih jalan
+    setTimeout(() => {
+      document.getElementById('welcomeSky').classList.add('show');
+    }, 350);
+
+  }, 600);
 
   setTimeout(() => {
     document.getElementById('auroraLogin').classList.add('hide');
     document.getElementById('welcomeSky').classList.remove('show');
     document.body.classList.remove('locked');
     window.scrollTo(0,0);
-  }, 3200);
+  }, 2800);
 });
 
 function explodeParticles(){
@@ -375,15 +398,16 @@ function explodeParticles(){
   canvas.width = innerWidth; canvas.height = innerHeight;
   const ctx = canvas.getContext('2d');
   const parts = [];
-  for(let i=0;i<220;i++){
-    parts.push({ x: innerWidth/2, y: innerHeight/2, vx: (Math.random()-.5)*14, vy: (Math.random()-.5)*14, r: Math.random()*4+1, c: ['#22d3ee','#a855f7','#ec4899','#ffffff','#22c55e'][Math.floor(Math.random()*5)] });
+  // RINGAN: cuma 80 partikel, tanpa gravitasi berat
+  for(let i=0;i<80;i++){
+    parts.push({ x: innerWidth/2, y: innerHeight/2, vx: (Math.random()-.5)*12, vy: (Math.random()-.5)*12, r: Math.random()*2.5+1, c: ['#22d3ee','#a855f7','#ec4899','#ffffff','#22c55e'][Math.floor(Math.random()*5)] });
   }
   let frames = 0;
   (function anim(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    parts.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=0.08; ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); });
+    parts.forEach(p => { p.x+=p.vx; p.y+=p.vy; ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); });
     frames++;
-    if(frames<90) requestAnimationFrame(anim); else canvas.style.display='none';
+    if(frames<55) requestAnimationFrame(anim); else canvas.style.display='none';
   })();
 }
 </script>
